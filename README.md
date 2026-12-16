@@ -36,6 +36,19 @@ flutter build apk --release   # build/app/outputs/flutter-apk/app-release.apk
 flutter build web --release   # build/web
 ```
 
+## Deploy on Vercel
+
+Vercel cannot build Flutter, so the built website is kept in `public/` and `vercel.json` tells Vercel to serve it as-is (no build step).
+
+After changing the app:
+
+```powershell
+./deploy_web.ps1      # flutter build web + copy to public/
+git add -A; git commit -m "Update web build"; git push
+```
+
+Vercel redeploys automatically on every push to `main`.
+
 ## Project structure
 
 ```
